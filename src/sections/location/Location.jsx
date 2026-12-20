@@ -1,33 +1,16 @@
-import { useEffect, useState } from 'react';
 import { FiArrowUpRight, FiClock, FiMapPin, FiPhone } from 'react-icons/fi';
 
-const directions = 'https://www.google.com/maps/dir/?api=1&destination=RNY+Coffee+Studio+3829+W+6th+St+Los+Angeles+CA';
-const weekday = [7,22];
-const hours = {Mon: weekday, Tue: weekday, Wed: weekday, Thu: weekday, Fri: weekday, Sat: [8,22], Sun: [8,19]};
-const clock = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/Los_Angeles', weekday: 'short', hour: 'numeric', hourCycle: 'h23'
-});
-const format = ([start,end]) => start + ' AM – ' + (end - 12) + ' PM';
-
-export function getStatus(date) {
-  const parts = Object.fromEntries(clock.formatToParts(date).map(p => [p.type,p.value]));
-  const today = hours[parts.weekday];
-  return {open: parts.hour >= today[0] && parts.hour < today[1], today: format(today)};
-}
+import { address, call, directions, phone, schedule, street, useCafeStatus } from '../../utils/cafe';
 
 export function VisitStrip() {
-  const [status, setStatus] = useState(() => getStatus(new Date()));
-  useEffect(() => {
-    const timer = setInterval(() => setStatus(getStatus(new Date())), 30000);
-    return () => clearInterval(timer);
-  }, []);
+  const status = useCafeStatus();
   return <div className="strip">
     <div className="wrap details">
-      <a href={directions}><FiMapPin/><div><strong>Location</strong>3829 W 6th St, Los Angeles, CA</div></a>
+      <a href={directions}><FiMapPin/><div><strong>Location</strong>{street}</div></a>
       <a href="#location"><FiClock/><div><strong>Today’s Hours</strong>{status.today}
         <span className={status.open ? 'status open' : 'status'}>{status.open ? 'Open now' : 'Closed'}</span>
       </div></a>
-      <a href="tel:+12139085141"><FiPhone/><div><strong>Call Us</strong>(213) 908-5141</div></a>
+      <a href={call}><FiPhone/><div><strong>Call Us</strong>{phone}</div></a>
     </div>
   </div>;
 }
@@ -37,10 +20,10 @@ export default function Location() {
     <div>
       <p className="eyebrow">Koreatown, Los Angeles</p>
       <h2>Visit <em>Us</em></h2>
-      <p>3829 W 6th St, Los Angeles, CA 90020</p>
+      <p>{address}</p>
       <dl>
-        {[['Monday – Friday',weekday],['Saturday',hours.Sat],['Sunday',hours.Sun]].map(([days,time]) =>
-          <div key={days}><dt>{days}</dt><dd>{format(time)}</dd></div>
+        {schedule.map(([days,time]) =>
+          <div key={days}><dt>{days}</dt><dd>{time}</dd></div>
         )}
       </dl>
       <p>Free Wi-Fi · Valet parking after 11 AM</p>

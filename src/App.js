@@ -1,3 +1,4 @@
+import AskRny from './components/AskRny';
 import './App.css';
 import Navbar from './layout/Navbar';
 import Hero from './components/hero/Hero';
@@ -15,5 +16,6 @@ export default function App() {
       <Location />
     </main>
     <Footer />
+    <AskRny />
   </>;
 }

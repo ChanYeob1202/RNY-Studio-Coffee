@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import App from './App';
-import {getStatus} from './sections/location/Location';
+import {getStatus} from './utils/cafe';
 
 test('menu and ordering both use Toast, and photos cycle', () => {
   render(<App/>);
@@ -21,4 +21,21 @@ test.each([
   ['2026-06-22T01:59Z',true], ['2026-06-22T02:00Z',false],
 ])('LA opening hours at %s', (time, open) => {
   expect(getStatus(new Date(time)).open).toBe(open);
+});
+
+test('Ask RNY shows preset answers, switches languages and restores focus', () => {
+  render(<App/>);
+  const launcher = screen.getByRole('button', {name:'Ask RNY'});
+  fireEvent.click(launcher);
+  expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+  fireEvent.click(screen.getByText('Is parking available?'));
+  expect(screen.getByText(/Valet parking is available/)).toBeVisible();
+  fireEvent.click(screen.getByText('한국어'));
+  expect(screen.getByText(/오전 11시/)).toBeVisible();
+  fireEvent.click(screen.getByText(/메뉴 확인과 주문/));
+  expect(screen.getByText(/오전 11시/)).not.toBeVisible();
+  expect(screen.getByRole('link',{name:'메뉴 보기 및 주문'}).href).toContain('utm_medium=faq');
+  fireEvent.keyDown(screen.getByLabelText('닫기'), {key:'Escape'});
+  expect(launcher).toHaveFocus();
+  expect(launcher).toHaveAttribute('aria-expanded','false');
 });

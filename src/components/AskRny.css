@@ -1,0 +1,56 @@
+.ask {
+  position:fixed;
+  bottom:calc(22px + env(safe-area-inset-bottom));
+  right:clamp(14px,2vw,32px);
+  z-index:15;
+  font-size:15px;
+}
+.ask-launch,.ask-top,.ask-list button,.ask-answer a {
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+.ask-launch,#ask-panel {
+  box-shadow:0 6px 30px #25180e33;
+  border:1px solid #ffffff54;
+}
+.ask-launch,.ask-top {background:var(--ink);color:var(--paper)}
+.ask-launch {border-radius:32px;padding:13px 21px;font-weight:500}
+.ask-launch svg,.ask-top svg {font-size:21px}
+#ask-panel {
+  position:absolute;
+  bottom:calc(100% + 12px);
+  right:0;
+  width:min(364px,calc(100vw - 32px));
+  max-height:calc(100dvh - 110px - env(safe-area-inset-bottom));
+  overflow:auto;
+  overscroll-behavior:contain;
+  background:var(--paper);
+  border-radius:20px;
+}
+.ask-top {padding:10px 8px 10px 21px;font:26px var(--serif);gap:6px}
+.ask-top>svg {margin-right:6px}
+.ask-top button {display:grid;place-items:center;min-width:44px;min-height:44px}
+.ask-top button:first-of-type {margin-left:auto;font:14px Arial,sans-serif;text-decoration:underline;text-underline-offset:4px}
+#ask-panel p {font-size:14px;padding:18px 20px;color:#66513f}
+.ask-list {padding:0 18px 10px}
+.ask-list button {width:100%;padding:15px 2px;border-top:1px solid var(--rule);text-align:left;line-height:1.45}
+.ask-list svg {flex-shrink:0;font-size:17px}
+.ask-list button svg:last-child {margin-left:auto}
+.ask-list button[aria-expanded=true] svg:last-child {transform:rotate(180deg)}
+.ask-list button:hover,.ask-list button[aria-expanded=true] {color:#71401e}
+.ask-answer {margin:0 0 14px;padding:14px;background:#efe9dd;border-radius:4px 15px 15px;font-size:14px}
+.ask-answer a {width:fit-content;margin-top:8px;font-weight:600;min-height:40px}
+.ask-answer a:not(.pill) {text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px) {
+  .ask-launch {font-size:14px;padding:11px 14px;gap:6px}
+  .ask {bottom:calc(12px + env(safe-area-inset-bottom))}
+}
+@media(max-width:450px) {
+  .controls .track {width:38px}
+  .controls {gap:7px}
+  .controls button + span {margin-left:2px}
+}
+@media(max-width:370px) {
+  .controls .track,.controls span {display:none}
+}
