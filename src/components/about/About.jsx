@@ -1,51 +1,29 @@
-import React from 'react'
+import { FiArrowUpRight, FiInstagram } from 'react-icons/fi';
+
+export const instagram = 'https://www.instagram.com/rnycoffeestudio/';
 
 export default function About() {
-  return (
-    <div className="w-full min-h-screen flex flex-col items-center justify-center px-6 md:px-12 lg:px-24 py-20 bg-white">
-      
-      {/* Cleaner Header */}
-      <div className="max-w-3xl text-center mb-20">
-        <h2 className="text-4xl md:text-5xl font-light mb-6 text-gray-900">
-          Our Story
-        </h2>
-        <p className="text-lg text-gray-600 leading-relaxed">
-          Since 2022, we've been serving the finest coffee and creating a welcoming space 
-          where community thrives.
-        </p>
+  return <div className="wrap">
+    <section id="about" className="split">
+      <img src="/images/hero.jpg" alt="Leather chairs and pendant lights inside RNY" loading="lazy"/>
+      <div>
+        <p className="eyebrow">Our Story</p>
+        <h2>A corner of <em>Koreatown</em></h2>
+        <p>Our studio on West 6th Street is a neighborhood coffee shop. Come in for a quick espresso, settle into a leather chair with a friend, or bring your laptop and stay awhile.</p>
+        <p id="coffee">We brew Stumptown coffee, one cup at a time. Ask us what’s on pour-over today.</p>
+        <a className="line-link" href="#location">Plan your visit <FiArrowUpRight/></a>
       </div>
-
-      {/* Simpler Two Column Layout */}
-      <div className="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-        
-        {/* Image */}
-        <div>
-          <img 
-            src="/images/about2.jpg"
-            alt="RNY Coffee Studio atmosphere"
-            className="w-full h-[500px] rounded-2xl object-cover"
-            width="800"
-            height="500"
-            loading="lazy"
-          />
-        </div>
-        
-        {/* Content */}
-        <div className="space-y-6 text-gray-700 text-base leading-relaxed">
-          <p>
-            Welcome to RNY, your local spot for specialty coffee done right. We're more than a cafe—we're your neighborhood gathering place where everyone's welcome and every drink is crafted with care.
-          </p>
-          
-          <p>
-            We source our beans from specialty farms, roast in small batches, and brew everything fresh to order. Whether you're here for espresso, pour-over, or matcha, we treat each drink with dedication to quality and craftsmanship.
-          </p>
-          
-          <p>
-            Come slow down, connect, and experience coffee the way it's meant to be enjoyed.
-          </p>
-        </div>
+    </section>
+    <section id="gallery">
+      <div className="gallery-head">
+        <h2>Inside <em>RNY</em></h2>
+        <a className="line-link" href={instagram}><FiInstagram/> @rnycoffeestudio</a>
       </div>
-
-    </div>
-  )
+      <div className="photos">
+        <img loading="lazy" src="/images/about.jpg" alt="Hand drip coffee at the bar"/>
+        <img loading="lazy" src="/images/at-rny.jpg" alt="Matcha latte art beside an iced coffee"/>
+        <img loading="lazy" src="/images/cups.jpg" alt="Ceramic cups ready for service"/>
+      </div>
+    </section>
+  </div>;
 }

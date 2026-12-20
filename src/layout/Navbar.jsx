@@ -1,69 +1,46 @@
-import React, { useState } from 'react'
-import { FiMenu, FiX } from "react-icons/fi";
+import { useEffect, useRef, useState } from 'react';
+import { FiMenu, FiShoppingBag, FiX } from 'react-icons/fi';
+import Order from '../components/order/Order';
 
-export default function Navbar({ items, scrollToSection }) {
-  const [isOpen, setIsOpen] = useState(false);
+const links = { home: 'Home', about: 'Our Story', gallery: 'Gallery', location: 'Visit Us', contact: 'Contact' };
 
-  return (
-    <nav className="fixed top-0 z-50 w-full bg-white/95 backdrop-blur-sm border-b border-gray-100">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 py-4 flex items-center justify-between">
-        
-        {/* Logo - Simpler */}
-        <button 
-          onClick={() => scrollToSection("home")}
-          className="flex flex-col hover:opacity-70 transition"
-        >
-          <div className="flex items-baseline gap-1">
-            <span className="font-light text-lg tracking-wide">RNY</span>
-            <span className="font-light text-lg tracking-widest">COFFEE</span>
-          </div>
-        <span className="text-xs font-serif italic -mt-1 text-gray-600">Studio</span>
-        </button>
+export function Logo() {
+  return <a href="#home" className="logo">RNY<span>Coffee Studio</span></a>;
+}
 
-        {/* Desktop Menu - Minimal */}
-        <div className="hidden md:flex gap-8">
-          {items.map((item) => (
-            <button 
-              key={item.id} 
-              onClick={() => scrollToSection(item.id)}
-              className="text-sm font-light text-gray-700 hover:text-black transition"
-            >
-              {item.sectionName}
-            </button>
-          ))}
-        </div>
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('home');
+  const toggle = useRef(null);
+  useEffect(() => {
+    const sections = Object.keys(links).map(id => document.getElementById(id));
+    function update() {
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = sections.filter(el => el.getBoundingClientRect().top <= 135).pop();
+      setActive(atEnd ? 'contact' : current?.id || 'home');
+    }
+    update();
+    window.addEventListener('scroll', update);
+    return () => window.removeEventListener('scroll', update);
+  }, []);
 
-        {/* Mobile Toggle */}
-        <button 
-          className="md:hidden"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label = {isOpen ? "Close Menu" : "Open Menu"}
-          aria-expanded = {isOpen}
-          aria-controls='mobile-menu'
-        >
-          {isOpen ? <FiX className="text-2xl" aria-hidden = "true" focusable="false"/> : <FiMenu className="text-2xl" aria-hidden = "true" focusable="false"/>}
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100">
-          <div className="px-6 py-4 space-y-3">
-            {items.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => {
-                  scrollToSection(item.id);
-                  setIsOpen(false);
-                }}
-                className="block w-full text-left py-2 text-sm font-light text-gray-700"
-              >
-                {item.sectionName}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-    </nav>
-  )
+  return <header onBlur={e => {
+    if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+  }} onKeyDown={e => {
+    if (e.key === 'Escape') { setOpen(false); toggle.current.focus(); }
+  }} onClick={e => { if (e.target.closest('a')) setOpen(false); }}>
+    <div className="wrap bar">
+      <Logo />
+      <button ref={toggle} className="toggle" aria-expanded={open} aria-controls="links"
+        aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}>
+        {open ? <FiX/> : <FiMenu/>}
+      </button>
+      <nav id="links" className={open ? 'expanded' : ''}>
+        {Object.entries(links).map(([id, title]) =>
+          <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined}>{title}</a>
+        )}
+      </nav>
+      <Order placement="navbar" label="navbar_order"><FiShoppingBag/>Order Online</Order>
+    </div>
+  </header>;
 }
